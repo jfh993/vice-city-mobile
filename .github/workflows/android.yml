@@ -12,7 +12,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Godot
+      - name: Setup Godot and export templates
         uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.4.1
@@ -28,22 +28,26 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android build tools
+      - name: Install Android SDK packages
         run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+          mkdir -p "$HOME/.config/godot"
+          printf '[gd_resource type="EditorSettings" format=3]\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.tres"
 
-      - name: Import project
-        run: godot --headless --editor --path . --quit
+      - name: Import and validate project
+        run: |
+          godot --headless --editor --path . --quit
+          godot --headless --path . --quit-after 3
 
-      - name: Check project
-        run: godot --headless --path . --quit-after 3
+      - name: Export Android APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/ViceCityMobile.apk
+          test -s build/ViceCityMobile.apk
 
-      - name: Upload project validation log
-        if: always()
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: godot-validation
-          path: .godot/
-          if-no-files-found: ignore
+          name: Vice-City-Mobile-Android
+          path: build/ViceCityMobile.apk
+          if-no-files-found: error
