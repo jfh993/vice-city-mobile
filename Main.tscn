@@ -1,59 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://player.gd" id="1"]
-
-[sub_resource type="Environment" id="Environment"]
-background_mode = 1
-background_color = Color(0.45, 0.68, 0.9, 1)
-
-[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
-albedo_color = Color(0.18, 0.42, 0.2, 1)
-
-[sub_resource type="PlaneMesh" id="GroundMesh"]
-size = Vector2(100, 100)
-
-[sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(100, 0.2, 100)
-
-[sub_resource type="CapsuleMesh" id="PlayerMesh"]
-radius = 0.5
-height = 1.8
-
-[sub_resource type="CapsuleShape3D" id="PlayerShape"]
-radius = 0.5
-height = 1.8
+[ext_resource type="Script" path="res://main.gd" id="1"]
 
 [node name="Main" type="Node3D"]
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-50, -30, 0)
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment")
-
-[node name="Ground" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.1, 0)
-mesh = SubResource("GroundMesh")
-surface_material_override/0 = SubResource("GroundMaterial")
-
-[node name="GroundBody" type="StaticBody3D" parent="."]
-
-[node name="GroundCollision" type="CollisionShape3D" parent="GroundBody"]
-position = Vector3(0, -0.1, 0)
-shape = SubResource("GroundShape")
-
-[node name="Player" type="CharacterBody3D" parent="."]
-position = Vector3(0, 1, 0)
 script = ExtResource("1")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
-shape = SubResource("PlayerShape")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
-mesh = SubResource("PlayerMesh")
-
-[node name="Camera3D" type="Camera3D" parent="Player"]
-position = Vector3(0, 6, 10)
-rotation_degrees = Vector3(-25, 0, 0)
-current = true
