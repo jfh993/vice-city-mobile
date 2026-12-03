@@ -41,6 +41,8 @@ func _process(delta: float) -> void:
     _update_npcs(delta)
 
 func _physics_process(delta: float) -> void:
+    if Input.is_action_just_pressed("enter_car"):
+        _toggle_car()
     if in_car:
         _drive_car(delta)
     else:
