@@ -1,0 +1,39 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build:
+    name: Unity Android ARM64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build APK with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          targetPlatform: Android
+          unityVersion: 6000.0.35f1
+          buildMethod: BuildScript.BuildAndroid
+          androidAppBundle: false
+          customParameters: -quit
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: VICE-CITY-MOBILE-APK
+          path: Build/VICE-CITY-MOBILE.apk
+          if-no-files-found: error
+          retention-days: 30
