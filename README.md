@@ -1,20 +1,21 @@
-# Vice City Mobile
+# VICE CITY: MOBILE — Unity Prototype
 
-A small Godot 4 mobile-friendly 3D open-world prototype.
+Основная ветка проекта теперь ориентирована на Unity. C#-исходники прототипных игровых систем находятся в папке [UnityPrototype](./UnityPrototype/README_RU.md).
 
-## Current prototype features
-- Procedurally generated low-poly city blocks and roads
-- Third-person player movement
-- A drivable sports car with enter/exit interaction
-- Pedestrian NPCs
-- Wanted level and a pursuing police car
-- Day/night lighting cycle
-- On-screen touch controls plus keyboard controls for desktop testing
+## Статус проекта
 
-## Run locally
-Open this folder in Godot 4.4.1 or later and press Play.
+Это ранний набор исходников, а не готовая игра. В репозитории пока нет полноценной Unity-сцены, законченных 3D-моделей, анимаций, материалов, звуковых файлов или проверенного Android APK. Скрипты необходимо интегрировать в Unity Editor, настроить ссылки в Inspector и протестировать.
 
-Desktop controls: WASD to move/drive, Space to jump, E to enter/exit the car when nearby.
+## Требования
 
-## Android build
-The GitHub Actions workflow currently validates the project on each push and manual dispatch. Android export still requires a configured Godot Android export preset and Android export templates. No signed release APK is included yet.
+- Unity 2022.3 LTS или Unity 6
+- Universal Render Pipeline (URP)
+- AI Navigation для NPC с NavMeshAgent
+
+## Следующий этап
+
+Создать полноценный Unity URP-проект со сценами, оригинальными ассетами, управлением Android, настройками сборки ARM64 и тестами на устройстве.
+
+## Авторские права
+
+Используйте только оригинальные или лицензированные модели, текстуры, музыку, звуки и сюжет. Не добавляйте ресурсы GTA/Rockstar или другие материалы без разрешения.
