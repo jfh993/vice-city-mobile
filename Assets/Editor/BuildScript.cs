@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -51,10 +52,6 @@ public static class BuildScript
         follow.target = player.transform;
         cameraObject.transform.position = new Vector3(0f, 6f, -12f);
         cameraObject.transform.LookAt(player.transform.position);
-
-        var eventSystem = new GameObject("EventSystem");
-        eventSystem.AddComponent<UnityEngine.EventSystems.EventSystem>();
-        eventSystem.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
 
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/Main.unity");
         PlayerSettings.companyName = "Jfh993 Studio";
